@@ -16,6 +16,7 @@ interface Experience {
 })
 export class App {
   currentYear = new Date().getFullYear();
+  showAllExperience = false;
 
   headline = 'Pragmatic Software Engineer | Turning Complex Ideas into Scalable Solutions' + '';
 
@@ -50,6 +51,14 @@ export class App {
       items: ['Git', 'Bootstrap', 'Material UI', 'Tailwind CSS'],
     },
   ];
+
+  get visibleExperiences(): Experience[] {
+    return this.showAllExperience ? this.experiences : this.experiences.slice(0, 3);
+  }
+
+  toggleExperienceList(): void {
+    this.showAllExperience = !this.showAllExperience;
+  }
 
   experiences: Experience[] = [
     {

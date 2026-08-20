@@ -54,22 +54,37 @@
         <h2 class="text-xs uppercase tracking-widest text-muji-subtle border-b border-muji-border pb-3 mb-6">
           Experience
         </h2>
-        <div class="space-y-8">
-          @for (exp of experiences; track exp.role) {
-            <div class="border-b border-muji-border/60 pb-6 last:border-none">
-              <div class="flex justify-between items-baseline mb-1">
-                <h3 class="text-base font-medium text-muji-text">{{ exp.role }}</h3>
-                <span class="text-xs text-muji-subtle font-mono">{{ exp.period }}</span>
+        <div class="space-y-4">
+          @for (exp of visibleExperiences; track exp.role) {
+            <article class="rounded-2xl border border-muji-border/70 bg-muji-bg/50 p-4 transition-colors hover:border-muji-text/40 sm:p-5">
+              <div class="mb-3 flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-block h-2 w-2 rounded-full bg-muji-accent"></span>
+                    <h3 class="text-base font-medium text-muji-text">{{ exp.role }}</h3>
+                  </div>
+                  <p class="mt-1 text-[10px] uppercase tracking-[0.22em] text-muji-accent">{{ exp.company }}</p>
+                </div>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.18em] text-muji-subtle font-mono">{{ exp.period }}</span>
               </div>
-              <p class="text-xs text-muji-accent mb-2">{{ exp.company }}</p>
-              <ul class="mt-3 text-sm text-muji-subtle leading-relaxed space-y-2 list-disc pl-5">
+              <ul class="text-sm text-muji-subtle leading-relaxed space-y-2 list-disc pl-5">
                 @for (line of exp.duties; track line) {
                   <li>{{ line }}</li>
                 }
               </ul>
-            </div>
+            </article>
           }
         </div>
+
+        @if (experiences.length > 3) {
+          <button
+            type="button"
+            (click)="toggleExperienceList()"
+            class="mt-6 inline-flex items-center gap-2 rounded-full border border-muji-border bg-muji-bg px-4 py-2 text-[10px] uppercase tracking-[0.24em] text-muji-text transition-colors hover:border-muji-text hover:text-muji-text"
+          >
+            {{ showAllExperience ? 'Show less' : 'Show all ' + experiences.length + ' roles' }}
+          </button>
+        }
       </div>
     </section>
 
