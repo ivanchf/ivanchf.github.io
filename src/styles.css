@@ -1,3 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@theme {
+  /* Muji Palette */
+  --color-muji-bg: #FBF9F6;       /* Soft linen off-white */
+  --color-muji-card: #F4F1EA;     /* Muted warm stone */
+  --color-muji-border: #E5E0D8;   /* Light warm gray border */
+  --color-muji-subtle: #8C857B;   /* Muted taupe text */
+  --color-muji-text: #2C2A29;     /* Deep charcoal/soft black */
+  --color-muji-accent: #7A6B5D;   /* Muted wood/earth brown */
+  --color-muji-red: #7F231C;      /* Subtle stamp red */
+
+  /* Typography */
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+}
