@@ -1,5 +1,4 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 interface Experience {
@@ -48,7 +47,7 @@ export class App {
     },
     {
       title: 'Tools & UI',
-      items: ['Git', 'Bootstrap', 'Material UI', 'Responsive (Mobile First)'],
+      items: ['Git', 'Bootstrap', 'Material UI', 'Tailwind CSS'],
     },
   ];
 
