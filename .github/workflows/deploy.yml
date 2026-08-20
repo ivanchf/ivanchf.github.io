@@ -36,13 +36,15 @@ jobs:
       - name: Build Application
         run: npm run build
 
-      - name: Add CNAME File
-        run: echo "www.fscivan.com" > dist/ivanchf.github.io/browser/CNAME
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          generator_config_file: 'CNAME' # Forces the step to evaluate and generate standard pages files
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'dist/ivanchf.github.io/browser/'
+          path: './dist/ivanchf.github.io/browser/'
 
       - name: Deploy to GitHub Pages
         id: deployment
